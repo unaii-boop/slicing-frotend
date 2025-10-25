@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toko Kasur - Tidur Nyaman, Bangun Penuh Energi</title>
+  
+  <!-- Memuat Font dari Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Memuat stylesheet yang dihasilkan oleh Tailwind CLI -->
+  <link href="./dist/output.css" rel="stylesheet">
+  
+  <!-- 
+    CSS internal kecil untuk transisi Alpine.js
+    Ini membantu menghindari "flicker" saat halaman dimuat 
+  -->
+  <style>
+    [x-cloak] { display: none !important; }
+  </style>
+
+</head>
+<!-- 
+  Inisialisasi Alpine.js pada <body>
+  - darkMode: Mengambil dari localStorage atau default 'false'
+  - $watch: Menyimpan perubahan darkMode ke localStorage
+  - :class: Menerapkan 'dark' ke <html> jika darkMode true
+  - mobileMenuOpen: Mengontrol menu nav mobile
+  - modalOpen: Mengontrol modal kontak
+-->
+<body 
+  x-data="{ 
+    darkMode: JSON.parse(localStorage.getItem('darkMode') || 'false'),
+    mobileMenuOpen: false,
+    modalOpen: false
+  }"
+  x-init="$watch('darkMode', val => localStorage.setItem('darkMode', JSON.stringify(val)))"
+  @keydown.escape.window="modalOpen = false; mobileMenuOpen = false"
+>
+  <!-- Menghubungkan :class 'dark' ke tag <html> untuk cakupan global -->
+  <template x-teleport="html">
+    <div :class="{ 'dark': darkMode }"></div>
+  </template>
+
+  <div class="overflow-x-hidden">
+
+    <!-- ========== HEADER / NAVBAR ========== -->
+    <header class="sticky top-0 z-30 w-full bg-base-100/80 backdrop-blur-lg shadow-sm transition-colors duration-300 dark:bg-base-100-dark/80">
+      <nav x-data="{ dropdownOpen: false }" class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex h-16 items-center justify-between">
+          <!-- Logo -->
+          <a href="#" class="flex flex-shrink-0 items-center gap-2" aria-label="Beranda">
+            <svg class="h-8 w-auto text-primary dark:text-primary-dark" width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6.6C3 5.93726 3.53726 5.4 4.2 5.4H19.8C20.4627 5.4 21 5.93726 21 6.6V17.4C21 18.0627 20.4627 18.6 19.8 18.6H4.2C3.53726 18.6 3 18.0627 3 17.4V6.6Z" stroke="currentColor" stroke-width="2"/><path d="M3 9H21M7 5.4V3.6C7 3.26863 6.73137 3 6.4 3H5.6C5.26863 3 5 3.26863 5 3.6V5.4M19 5.4V3.6C19 3.26863 18.7314 3 18.4 3H17.6C17.2686 3 17 3.26863 17 3.6V5.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="font-serif text-xl font-bold text-accent dark:text-accent-dark">TokoKasur</span>
+          </a>
+
+          <!-- Navigasi Desktop -->
+          <div class="hidden md:flex md:items-center md:space-x-8">
+            <a href="#" class="font-medium hover:text-primary dark:hover:text-primary-dark">Home</a>
+            <!-- Dropdown Menu -->
+            <div class="relative">
+              <button @click="dropdownOpen = !dropdownOpen" class="flex items-center gap-1 font-medium hover:text-primary dark:hover:text-primary-dark" aria-expanded="dropdownOpen" aria-controls="dropdown-menu">
+                <span>Merek</span>
+                <svg class="h-4 w-4 transition-transform duration-200" :class="{ 'rotate-180': dropdownOpen }" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+              </button>
+              <div 
+                id="dropdown-menu"
+                x-show="dropdownOpen" 
+                @click.outside="dropdownOpen = false"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 translate-y-2"
+                x-transition:enter-end="opacity-100 translate-y-0"
+                x-transition:leave="transition ease-in duration-150"
+                x-transition:leave-start="opacity-100 translate-y-0"
+                x-transition:leave-end="opacity-0 translate-y-2"
+                x-cloak
+                class="absolute right-0 mt-2 w-48 origin-top-right rounded-lg bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none dark:bg-secondary-dark dark:ring-white/10">
+                <a href="#" class="block px-4 py-2 text-sm text-base-content hover:bg-neutral/50 dark:text-base-content-dark dark:hover:bg-neutral-dark/50">Merek A</a>
+                <a href="#" class="block px-4 py-2 text-sm text-base-content hover:bg-neutral/50 dark:text-base-content-dark dark:hover:bg-neutral-dark/50">Merek B</a>
+                <a href="#" class="block px-4 py-2 text-sm text-base-content hover:bg-neutral/50 dark:text-base-content-dark dark:hover:bg-neutral-dark/50">Merek C</a>
+              </div>
+            </div>
+            <a href="#" class="font-medium hover:text-primary dark:hover:text-primary-dark">Toko</a>
+            <a href="#" class="font-medium hover:text-primary dark:hover:text-primary-dark">Bantuan</a>
+            <a href="#" class="font-medium hover:text-primary dark:hover:text-primary-dark">Blog</a>
+          </div>
+
+          <!-- Aksi (Kanan) -->
+          <div class="flex items-center gap-4">
+            <!-- Tombol Dark Mode -->
+            <button @click="darkMode = !darkMode" class="btn btn-ghost rounded-full p-2" aria-label="Toggle Dark Mode">
+              <!-- Ikon Matahari (Light Mode) -->
+              <svg x-show="!darkMode" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm0 13a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm6.364-11.364a1 1 0 010 1.414l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 0zM5.05 14.95a1 1 0 010-1.414l.707-.707a1 1 0 011.414 1.414l-.707.707a1 1 0 01-1.414 0zM17 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM4 10a1 1 0 01-1 1H2a1 1 0 110-2h1a1 1 0 011 1zM14.95 5.05a1 1 0 011.414 0l.707.707a1 1 0 01-1.414 1.414l-.707-.707a1 1 0 010-1.414zM3.636 16.364a1 1 0 011.414 0l.707.707a1 1 0 01-1.414 1.414l-.707-.707a1 1 0 010-1.414zM10 5a5 5 0 100 10 5 5 0 000-10z"/></svg>
+              <!-- Ikon Bulan (Dark Mode) -->
+              <svg x-show="darkMode" x-cloak class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+            </button>
+
+            <a href="#" class="btn btn-primary hidden md:inline-block">Beli Sekarang</a>
+
+            <!-- Tombol Hamburger (Mobile) -->
+            <button @click="mobileMenuOpen = !mobileMenuOpen" class="btn btn-ghost rounded-md p-2 md:hidden" aria-label="Buka Menu" aria-controls="mobile-menu" :aria-expanded="mobileMenuOpen">
+              <svg x-show="!mobileMenuOpen" class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg>
+              <svg x-show="mobileMenuOpen" x-cloak class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Menu Mobile -->
+      <div 
+        id="mobile-menu"
+        x-show="mobileMenuOpen" 
+        x-cloak
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0 scale-95"
+        x-transition:enter-end="opacity-100 scale-100"
+        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="opacity-100 scale-100"
+        x-transition:leave-end="opacity-0 scale-95"
+        class="absolute left-0 top-16 z-20 w-full origin-top transform bg-base-100 p-4 shadow-xl md:hidden dark:bg-base-100-dark">
+        <div class="flex flex-col space-y-4">
+          <a href="#" class="block rounded-md px-3 py-2 font-medium hover:bg-neutral/50 dark:hover:bg-neutral-dark/50">Home</a>
+          <a href="#" class="block rounded-md px-3 py-2 font-medium hover:bg-neutral/50 dark:hover:bg-neutral-dark/50">Merek</a>
+          <a href="#" class="block rounded-md px-3 py-2 font-medium hover:bg-neutral/50 dark:hover:bg-neutral-dark/50">Toko</a>
+          <a href="#" class="block rounded-md px-3 py-2 font-medium hover:bg-neutral/50 dark:hover:bg-neutral-dark/50">Bantuan</a>
+          <a href="#" class="block rounded-md px-3 py-2 font-medium hover:bg-neutral/50 dark:hover:bg-neutral-dark/50">Blog</a>
+          <hr class="border-neutral/50 dark:border-neutral-dark/50"/>
+          <a href="#" class="btn btn-primary w-full text-center">Beli Sekarang</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main>
+
+      <!-- ========== Hero Section ========== -->
+      <section class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+        <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+          <!-- Teks Hero -->
+          <div class="text-center lg:text-left">
+            <h1 class="text-4xl font-extrabold tracking-tight text-accent sm:text-5xl lg:text-6xl dark:text-accent-dark">
+              Tidur Nyaman, Bangun Penuh Energi
+            </h1>
+            <p class="mt-6 text-lg text-base-content/80 dark:text-base-content-dark/80">
+              Temukan kasur berkualitas premium yang dirancang secara ilmiah untuk memberikan Anda tidur malam terbaik.
+            </p>
+            <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start">
+              <a href="#" class="btn btn-primary w-full sm:w-auto">
+                Pesan Sekarang
+              </a>
+              <!-- Tombol Pemicu Modal -->
+              <button @click="modalOpen = true" class="btn btn-outline w-full sm:w-auto">
+                Kontak Kami
+              </button>
+            </div>
+            <div class="mt-10 text-center lg:text-left">
+              <p class="text-sm font-medium text-base-content/70 dark:text-base-content-dark/70">Dipercaya oleh:</p>
+              <div class="mt-4 flex items-center justify-center space-x-6 lg:justify-start">
+                <span class="font-semibold text-base-content/60 dark:text-base-content-dark/60">Logo 1</span>
+                <span class="font-semibold text-base-content/60 dark:text-base-content-dark/60">Logo 2</span>
+                <span class="font-semibold text-base-content/60 dark:text-base-content-dark/60">Logo 3</span>
+              </div>
+            </div>
+          </div>
+          <!-- Gambar Hero -->
+          <div class="rounded-xl shadow-2xl">
+            <img class="w-full rounded-xl object-cover" src="https://placehold.co/600x400/D6C4B8/3B2317?text=Gambar+Kamar+Tidur" alt="Kamar tidur modern dengan kasur premium">
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== Product Section (dengan Tabs) ========== -->
+      <section x-data="{ activeTab: 'baru' }" class="bg-secondary py-16 md:py-24 dark:bg-secondary-dark">
+        <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="text-center">
+            <h2 class="text-3xl font-bold sm:text-4xl">Produk Unggulan Kami</h2>
+            <p class="mt-4 text-lg text-base-content/80 dark:text-base-content-dark/80">
+              Lihat koleksi terbaik kami yang paling diminati pelanggan.
+            </p>
+          </div>
+          
+          <!-- Tombol Tabs -->
+          <div class="mt-8 flex justify-center space-x-4">
+            <button 
+              @click="activeTab = 'baru'" 
+              :class="{ 'btn-primary': activeTab === 'baru', 'btn-ghost bg-white dark:bg-secondary-dark': activeTab !== 'baru' }"
+              class="btn rounded-full">
+              Baru
+            </button>
+            <button 
+              @click="activeTab = 'diskon'" 
+              :class="{ 'btn-primary': activeTab === 'diskon', 'btn-ghost bg-white dark:bg-secondary-dark': activeTab !== 'diskon' }"
+              class="btn rounded-full">
+              Diskon
+            </button>
+          </div>
+
+          <!-- Konten Tabs -->
+          <div class="mt-10">
+            <!-- Tab: Baru -->
+            <div x-show="activeTab === 'baru'" x-transition class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <!-- Kartu Produk 1 -->
+              <div class="card">
+                <img src="https://placehold.co/400x300/EAE3DE/3B2317?text=Kasur+Seri+1" alt="Kasur Seri Tenteram" class="h-56 w-full object-cover">
+                <div class="card-body">
+                  <h3 class="card-title">Kasur Seri Tenteram</h3>
+                  <p class="mb-4 text-lg font-semibold text-primary dark:text-primary-dark">Rp 3.299.000</p>
+                  <a href="#" class="btn btn-primary w-full">Beli Sekarang</a>
+                </div>
+              </div>
+              <!-- Kartu Produk 2 -->
+              <div class="card">
+                <img src="https://placehold.co/400x300/F0F0F0/3B2317?text=Bantal+Plush" alt="Bantal PurePlush" class="h-56 w-full object-cover">
+                <div class="card-body">
+                  <h3 class="card-title">Bantal PurePlush</h3>
+                  <p class="mb-4 text-lg font-semibold text-primary dark:text-primary-dark">Rp 499.000</p>
+                  <a href="#" class="btn btn-primary w-full">Beli Sekarang</a>
+                </div>
+              </div>
+              <!-- Kartu Produk 3 -->
+              <div class="card">
+                <img src="https://placehold.co/400x300/F5F5F5/3B2317?text=Guling+Nyenyak" alt="Guling Seri Nyenyak" class="h-56 w-full object-cover">
+                <div class="card-body">
+                  <h3 class="card-title">Guling Seri Nyenyak</h3>
+                  <p class="mb-4 text-lg font-semibold text-primary dark:text-primary-dark">Rp 399.000</p>
+                  <a href="#" class="btn btn-primary w-full">Beli Sekarang</a>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Tab: Diskon -->
+            <div x-show="activeTab === 'diskon'" x-transition x-cloak class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <!-- Kartu Produk 4 (Diskon) -->
+              <div class="card">
+                <img src="https://placehold.co/400x300/E0D9D5/3B2317?text=Kasur+Seri+2" alt="Kasur Seri Damai" class="h-56 w-full object-cover">
+                <div class="card-body">
+                  <h3 class="card-title">Kasur Seri Damai</h3>
+                  <div class="mb-4">
+                    <span class="text-lg font-semibold text-primary dark:text-primary-dark">Rp 2.999.000</span>
+                    <span class="ml-2 text-sm text-base-content/60 line-through dark:text-base-content-dark/60">Rp 3.500.000</span>
+                  </div>
+                  <a href="#" class="btn btn-primary w-full">Beli Sekarang</a>
+                </div>
+              </div>
+              <!-- Kartu Produk 5 (Diskon) -->
+              <div class="card">
+                <img src="https://placehold.co/400x300/DFDFDF/3B2317?text=Selimut+Hangat" alt="Selimut Hangat" class="h-56 w-full object-cover">
+                <div class="card-body">
+                  <h3 class="card-title">Selimut Hangat</h3>
+                   <div class="mb-4">
+                    <span class="text-lg font-semibold text-primary dark:text-primary-dark">Rp 599.000</span>
+                    <span class="ml-2 text-sm text-base-content/60 line-through dark:text-base-content-dark/60">Rp 750.000</span>
+                  </div>
+                  <a href="#" class="btn btn-primary w-full">Beli Sekarang</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== Quality Section (dengan Accordion) ========== -->
+      <section x-data="{ openAccordion: 1 }" class="bg-base-100 py-16 md:py-24 dark:bg-base-100-dark">
+        <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+            <!-- Gambar -->
+            <div class="rounded-xl shadow-2xl">
+              <img class="w-full rounded-xl object-cover" src="https://placehold.co/600x500/F0F0F0/3B2317?text=Bahan+Berkualitas" alt="Tumpukan bahan kasur berkualitas">
+            </div>
+            
+            <!-- Teks & Accordion -->
+            <div>
+              <p class="font-semibold text-primary dark:text-primary-dark">KUALITAS</p>
+              <h2 class="mt-2 text-3xl font-bold sm:text-4xl">
+                Kualitas Lokal, Standar Internasional
+              </h2>
+              <p class="mt-4 text-lg text-base-content/80 dark:text-base-content-dark/80">
+                Setiap produk kami dibuat dengan material terbaik dan proses yang teliti untuk menjamin kenyamanan dan daya tahan.
+              </p>
+              
+              <!-- Accordion -->
+              <div class="mt-8 divide-y divide-neutral/50 dark:divide-neutral-dark/50">
+                <!-- Item 1 -->
+                <div>
+                  <button @click="openAccordion = (openAccordion === 1 ? null : 1)" class="accordion-trigger">
+                    <span>Bahan Baku Premium</span>
+                    <svg class="h-5 w-5 flex-shrink-0 transition-transform duration-200" :class="{ 'rotate-180': openAccordion === 1 }" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                  </button>
+                  <div x-show="openAccordion === 1" x-collapse x-cloak class="accordion-content">
+                    Kami hanya menggunakan latex alami, busa memori bersertifikat, dan kain hipoalergenik terbaik.
+                  </div>
+                </div>
+                <!-- Item 2 -->
+                <div>
+                  <button @click="openAccordion = (openAccordion === 2 ? null : 2)" class="accordion-trigger">
+                    <span>Produksi Presisi Tinggi</span>
+                    <svg class="h-5 w-5 flex-shrink-0 transition-transform duration-200" :class="{ 'rotate-180': openAccordion === 2 }" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                  </button>
+                  <div x-show="openAccordion === 2" x-collapse x-cloak class="accordion-content">
+                    Teknologi manufaktur canggih kami memastikan setiap jahitan dan lapisan sempurna.
+                  </div>
+                </div>
+                <!-- Item 3 -->
+                <div>
+                  <button @click="openAccordion = (openAccordion === 3 ? null : 3)" class="accordion-trigger">
+                    <span>Garansi 15 Tahun</span>
+                    <svg class="h-5 w-5 flex-shrink-0 transition-transform duration-200" :class="{ 'rotate-180': openAccordion === 3 }" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                  </button>
+                  <div x-show="openAccordion === 3" x-collapse x-cloak class="accordion-content">
+                    Kami percaya pada produk kami. Nikmati ketenangan tidur dengan garansi penuh selama 15 tahun.
+                  </div>
+                </div>
+              </div>
+              
+              <a href="#" class="btn btn-primary mt-8">Selengkapnya</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- ========== Keunggulan Section ========== -->
+      <section class="bg-secondary py-16 md:py-24 dark:bg-secondary-dark">
+        <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="text-center">
+            <h2 class="text-3xl font-bold sm:text-4xl">Keunggulan Kasur Kami</h2>
+            <p class="mt-4 text-lg text-base-content/80 dark:text-base-content-dark/80">
+              Inilah yang membedakan kami dari yang lain.
+            </p>
+          </div>
+          
+          <div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <!-- Fitur 1 -->
+            <div class="rounded-xl bg-base-100 p-6 shadow-lg dark:bg-base-100-dark">
+              <div class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary dark:bg-primary-dark/10 dark:text-primary-dark">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <h3 class="mt-4 text-xl font-bold">Gratis Uji Coba</h3>
+              <p class="mt-2 text-base-content/80 dark:text-base-content-dark/80">Coba 100 malam di rumah Anda. Tidak cocok? Kami ambil kembali gratis.</p>
+            </div>
+            <!-- Fitur 2 -->
+            <div class="rounded-xl bg-base-100 p-6 shadow-lg dark:bg-base-100-dark">
+              <div class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary dark:bg-primary-dark/10 dark:text-primary-dark">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <h3 class="mt-4 text-xl font-bold">Bahan Anti-Tungau</h3>
+              <p class="mt-2 text-base-content/80 dark:text-base-content-dark/80">Kain hipoalergenik kami menjaga kasur tetap bersih dan sehat.</p>
+            </div>
+            <!-- Fitur 3 -->
+            <div class="rounded-xl bg-base-100 p-6 shadow-lg dark:bg-base-100-dark">
+              <div class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary dark:bg-primary-dark/10 dark:text-primary-dark">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <h3 class="mt-4 text-xl font-bold">Dukungan Optimal</h3>
+              <p class="mt-2 text-base-content/80 dark:text-base-content-dark/80">Teknologi 5-zona kami menopang tulang punggung Anda dengan sempurna.</p>
+            </div>
+            <!-- Fitur 4 -->
+            <div class="rounded-xl bg-base-100 p-6 shadow-lg dark:bg-base-100-dark">
+              <div class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary dark:bg-primary-dark/10 dark:text-primary-dark">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+              </div>
+              <h3 class="mt-4 text-xl font-bold">Garansi 15 Tahun</h3>
+              <p class="mt-2 text-base-content/80 dark:text-base-content-dark/80">Investasi tidur Anda aman bersama kami untuk jangka panjang.</p>
+            </div>
+            <!-- Fitur 5 -->
+            <div class="rounded-xl bg-base-100 p-6 shadow-lg dark:bg-base-100-dark">
+              <div class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary dark:bg-primary-dark/10 dark:text-primary-dark">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+              </div>
+              <h3 class="mt-4 text-xl font-bold">Buatan Lokal</h3>
+              <p class="mt-2 text-base-content/80 dark:text-base-content-dark/80">Mendukung pengrajin lokal dengan standar kualitas global.</p>
+            </div>
+            <!-- Fitur 6 -->
+            <div class="rounded-xl bg-base-100 p-6 shadow-lg dark:bg-base-100-dark">
+              <div class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary dark:bg-primary-dark/10 dark:text-primary-dark">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              </div>
+              <h3 class="mt-4 text-xl font-bold">Sirkulasi Udara</h3>
+              <p class="mt-2 text-base-content/80 dark:text-base-content-dark/80">Tetap sejuk sepanjang malam dengan lapisan *cooling gel* inovatif.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== CTA Section ========== -->
+      <section class="bg-accent py-16 text-white md:py-24 dark:bg-accent">
+        <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+            <!-- Teks CTA -->
+            <div>
+              <h2 class="text-3xl font-bold text-white sm:text-4xl dark:text-white">
+                Siap Untuk Tidur Lebih Berkualitas?
+              </h2>
+              <p class="mt-4 text-lg text-white/80">
+                Bergabunglah dengan ribuan pelanggan puas dan ubah cara Anda tidur.
+              </p>
+              
+              <!-- Stats -->
+              <div class="mt-8 flex space-x-8">
+                <div>
+                  <p class="text-4xl font-bold text-white">1000+</p>
+                  <p class="mt-1 text-white/80">Kasur Terjual</p>
+                </div>
+                <div>
+                  <p class="text-4xl font-bold text-white">50+</p>
+                  <p class="mt-1 text-white/80">Mitra Toko</p>
+                </div>
+                <div>
+                  <p class="text-4xl font-bold text-white">15+</p>
+                  <p class="mt-1 text-white/80">Tahun Garansi</p>
+                </div>
+              </div>
+
+              <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+                <a href="#" class="btn bg-white text-accent hover:bg-white/90 dark:bg-white dark:text-accent dark:hover:bg-white/90 w-full sm:w-auto">
+                  Coba Gratis 100 Malam
+                </a>
+                <a href="#" class="btn border border-white/50 text-white hover:bg-white/10 dark:border-white/50 dark:text-white dark:hover:bg-white/10 w-full sm:w-auto">
+                  Konsultasi Tidur
+                </a>
+              </div>
+            </div>
+            
+            <!-- Gambar CTA -->
+            <div class="relative">
+              <img class="w-full rounded-xl object-cover shadow-2xl" src="https://placehold.co/600x450/334155/FFFFFF?text=Kamar+Hotel+Mewah" alt="Kamar hotel mewah dengan kasur premium">
+              <!-- Rating Badge -->
+              <div class="absolute -bottom-6 -left-6 rounded-xl bg-white p-4 shadow-xl dark:bg-secondary-dark">
+                <div class="flex items-center gap-2">
+                  <div class="flex text-yellow-400">
+                    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.971a1 1 0 00.95.69h4.18c.969 0 1.371 1.24.588 1.81l-3.38 2.454a1 1 0 00-.364 1.118l1.287 3.971c.3.921-.755 1.688-1.54 1.118l-3.38-2.454a1 1 0 00-1.175 0l-3.38 2.454c-.784.57-1.838-.197-1.54-1.118l1.287-3.971a1 1 0 00-.364-1.118L2.04 9.398c-.783-.57-.38-1.81.588-1.81h4.18a1 1 0 00.95-.69l1.286-3.971z"/></svg>
+                    <!-- ... (repeat star) ... -->
+                  </div>
+                  <span class="font-bold text-accent dark:text-accent-dark">4.9/5.0</span>
+                </div>
+                <p class="mt-1 text-sm text-base-content/80 dark:text-base-content-dark/80">dari 500+ ulasan</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-accent pt-32 pb-12 text-white/80 dark:bg-accent">
+      <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-4 lg:grid-cols-5">
+          <!-- Kolom 1: Logo & Deskripsi -->
+          <div class="lg:col-span-2">
+            <a href="#" class="flex items-center gap-2" aria-label="Beranda">
+              <svg class="h-8 w-auto text-white" width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6.6C3 5.93726 3.53726 5.4 4.2 5.4H19.8C20.4627 5.4 21 5.93726 21 6.6V17.4C21 18.0627 20.4627 18.6 19.8 18.6H4.2C3.53726 18.6 3 18.0627 3 17.4V6.6Z" stroke="currentColor" stroke-width="2"/><path d="M3 9H21M7 5.4V3.6C7 3.26863 6.73137 3 6.4 3H5.6C5.26863 3 5 3.26863 5 3.6V5.4M19 5.4V3.6C19 3.26863 18.7314 3 18.4 3H17.6C17.2686 3 17 3.26863 17 3.6V5.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span class="font-serif text-2xl font-bold text-white">TokoKasur</span>
+            </a>
+            <p class="mt-4 max-w-xs text-sm">
+              Misi kami adalah memberikan kualitas tidur terbaik untuk Indonesia.
+            </p>
+          </div>
+          
+          <!-- Kolom 2: Produk -->
+          <div>
+            <h4 class="font-semibold text-white">Produk</h4>
+            <ul class="mt-4 space-y-2">
+              <li><a href="#" class="text-sm hover:text-white">Kasur</a></li>
+              <li><a href="#" class="text-sm hover:text-white">Bantal & Guling</a></li>
+              <li><a href="#" class="text-sm hover:text-white">Aksesoris</a></li>
+              <li><a href="#" class="text-sm hover:text-white">Bundel</a></li>
+            </ul>
+          </div>
+          
+          <!-- Kolom 3: Layanan -->
+          <div>
+            <h4 class="font-semibold text-white">Layanan</h4>
+            <ul class="mt-4 space-y-2">
+              <li><a href="#" class="text-sm hover:text-white">Bantuan</a></li>
+              <li><a href="#" class="text-sm hover:text-white">Lacak Pesanan</a></li>
+              <li><a href="#" class="text-sm hover:text-white">Garansi</a></li>
+              <li><a href="#" class="text-sm hover:text-white">Kontak</a></li>
+            </ul>
+          </div>
+
+          <!-- Kolom 4: Sosial Media -->
+          <div>
+            <h4 class="font-semibold text-white">Sosial Media</h4>
+            <ul class="mt-4 space-y-2">
+              <li><a href="#" class="text-sm hover:text-white">Instagram</a></li>
+              <li><a href="#" class="text-sm hover:text-white">Facebook</a></li>
+              <li><a href="#" class="text-sm hover:text-white">TikTok</a></li>
+            </ul>
+          </div>
+        </div>
+        
+        <!-- Copyright -->
+        <div class="mt-12 border-t border-white/20 pt-8 text-center text-sm">
+          &copy; 2025 TokoKasur. Semua hak cipta dilindungi.
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ========== MODAL DIALOG ========== -->
+  <div 
+    x-show="modalOpen" 
+    x-cloak
+    x-transition:enter="transition ease-out duration-300"
+    x-transition:enter-start="opacity-0"
+    x-transition:enter-end="opacity-100"
+    x-transition:leave="transition ease-in duration-200"
+    x-transition:leave-start="opacity-100"
+    x-transition:leave-end="opacity-0"
+    class="fixed inset-0 z-40 overflow-y-auto"
+    aria-labelledby="modal-title"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="flex min-h-screen items-center justify-center p-4">
+      
+      <!-- Backdrop Modal -->
+      <div 
+        @click="modalOpen = false"
+        x-show="modalOpen"
+        x-transition:enter="ease-out duration-300"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="ease-in duration-200"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0"
+        class="modal-backdrop"
+      ></div>
+
+      <!-- Konten Modal -->
+      <div 
+        x-show="modalOpen"
+        x-transition:enter="ease-out duration-300"
+        x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+        x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+        x-transition:leave="ease-in duration-200"
+        x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+        x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+        class="modal-box"
+      >
+        <!-- Tombol Close Modal -->
+        <button @click="modalOpen = false" class="btn btn-ghost absolute right-4 top-4 rounded-full p-2">
+          <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+        </button>
+
+        <h3 id="modal-title" class="text-2xl font-bold">Hubungi Kami</h3>
+        <p class="mt-2 text-base-content/80 dark:text-base-content-dark/80">
+          Ada pertanyaan? Isi form di bawah ini dan tim kami akan segera membalas.
+        </p>
+
+        <!-- Form Kontak (Menampilkan style form kustom) -->
+        <form class="mt-6 space-y-4">
+          <div>
+            <label for="modal-name" class="form-label">Nama Lengkap</label>
+            <input type="text" id="modal-name" name="name" class="form-input" placeholder="John Doe">
+          </div>
+          <div>
+            <label for="modal-email" class="form-label">Email</label>
+            <input type="email" id="modal-email" name="email" class="form-input" placeholder="anda@email.com">
+          </div>
+          <div>
+            <label for="modal-message" class="form-label">Pesan Anda</label>
+            <textarea id="modal-message" name="message" rows="4" class="form-textarea" placeholder="Tulis pesan Anda di sini..."></textarea>
+          </div>
+          <div>
+            <label for="modal-topic" class="form-label">Topik</label>
+            <select id="modal-topic" name="topic" class="form-select">
+              <option>Pertanyaan Produk</option>
+              <option>Garansi & Retur</option>
+              <option>Lainnya</option>
+            </select>
+          </div>
+          <div class="flex items-center">
+            <input id="modal-agree" name="agree" type="checkbox" class="form-checkbox">
+            <label for="modal-agree" class="ml-2 block text-sm text-base-content/90 dark:text-base-content-dark/90">
+              Saya setuju dengan kebijakan privasi.
+            </label>
+          </div>
+          
+          <div class="pt-4">
+            <button type="submit" class="btn btn-primary w-full">Kirim Pesan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Memuat Alpine.js v3 CDN (defer) -->
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js" defer></script>
+  <!-- Plugin Collapse (untuk accordion) -->
+  <script src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.14.1/dist/cdn.min.js" defer></script>
+  <!-- Plugin Teleport (untuk modal/dark mode class) -->
+  <script src="https://cdn.jsdelivr.net/npm/@alpinejs/teleport@3.14.1/dist/cdn.min.js" defer></script>
+</body>
+</html>

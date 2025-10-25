@@ -1,0 +1,23 @@
+{
+    "name": "toko-kasur-landing-page",
+    "version": "1.0.0",
+    "description": "Slicing desain landing page toko kasur dengan Tailwind CSS dan Alpine.js",
+    "type": "module",
+    "scripts": {
+      "dev": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
+      "build": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify"
+    },
+    "keywords": [
+      "tailwindcss",
+      "alpinejs",
+      "frontend",
+      "slicing"
+    ],
+    "author": "Gemini AI",
+    "license": "ISC",
+    "devDependencies": {
+      "@tailwindcss/forms": "^0.5.7",
+      "tailwindcss": "^3.4.17"
+    }
+  }
+  

@@ -1,102 +1,120 @@
-/* File CSS Sumber (Input)
-  Menggunakan layer Tailwind untuk organisasi kode.
-*/
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap');
 
-/* Layer 1: Base styles dan import font */
+/* 1. Tailwind Base Layers */
 @tailwind base;
+@tailwind components;
+@tailwind utilities;
 
+/* 2. Kustomisasi @layer base */
 @layer base {
   html {
     @apply scroll-smooth;
   }
-  /* Mengatur color scheme untuk dark mode */
-  html.dark {
-    color-scheme: dark;
-  }
   body {
-    /* Font sans (Inter) sebagai default, dengan warna dasar */
-    @apply font-sans bg-base-100 text-base-content transition-colors duration-300;
+    @apply font-sans antialiased bg-base-100 text-base-content;
+    @apply transition-colors duration-300;
   }
-  /* Font serif (Playfair Display) untuk semua heading */
+  /* Gaya dasar untuk mode gelap */
+  body.dark {
+    @apply bg-dark-base-100 text-dark-base-content;
+  }
+  /* Atur font heading global */
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif font-bold text-accent dark:text-accent-dark;
+    @apply font-serif font-bold tracking-tight;
   }
+  h1 { @apply text-4xl md:text-5xl lg:text-6xl; }
+  h2 { @apply text-3xl md:text-4xl; }
+  h3 { @apply text-2xl; }
 }
 
-/* Layer 2: Komponen kustom */
-@tailwind components;
-
+/* 3. Kustomisasi @layer components */
 @layer components {
-  /* Komponen Tombol (Button) */
+  /* Komponen Tombol */
   .btn {
-    @apply inline-block rounded-lg px-6 py-3 text-sm font-semibold shadow-sm transition duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-base-100-dark;
+    @apply inline-flex items-center justify-center px-5 py-3 rounded-lg font-semibold tracking-wide shadow-md;
+    @apply transition-all duration-300 ease-in-out;
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-dark-base-100;
   }
   .btn-primary {
-    /* Menggunakan sintaks opacity v3: bg-primary/90 */
-    @apply bg-primary text-white hover:bg-primary/90 focus:ring-primary dark:bg-primary-dark dark:text-white dark:hover:bg-primary-dark/90 dark:focus:ring-primary-dark;
+    @apply bg-primary text-white;
+    @apply hover:bg-primary/90; /* Sintaks opacity v3 */
+    @apply focus:ring-primary;
+    /* Mode Gelap */
+    @apply dark:bg-dark-primary dark:text-dark-base-content dark:hover:bg-dark-primary/90 dark:focus:ring-dark-primary;
   }
   .btn-outline {
-    @apply border border-primary text-primary hover:bg-primary hover:text-white focus:ring-primary dark:border-primary-dark dark:text-primary-dark dark:hover:bg-primary-dark dark:hover:text-white;
+    @apply bg-transparent border-2 border-primary text-primary;
+    @apply hover:bg-primary/10;
+    @apply focus:ring-primary;
+    /* Mode Gelap */
+    @apply dark:border-dark-primary dark:text-dark-primary dark:hover:bg-dark-primary/10;
   }
-  .btn-ghost {
-    @apply text-base-content hover:bg-neutral/50 focus:ring-primary dark:text-base-content-dark dark:hover:bg-neutral-dark/50;
-  }
-  
-  /* Komponen Kartu (Card) */
-  .card {
-    @apply overflow-hidden rounded-xl bg-white shadow-lg transition-all duration-300 dark:bg-secondary-dark;
-  }
-  .card-body {
-    @apply p-5;
-  }
-  .card-title {
-    @apply mb-2 text-xl font-bold font-serif text-accent dark:text-accent-dark;
+  .btn-secondary {
+    @apply bg-secondary text-neutral;
+    @apply hover:bg-secondary/90;
+    @apply focus:ring-secondary;
+    /* Mode Gelap */
+    @apply dark:bg-dark-secondary dark:text-neutral dark:hover:bg-dark-secondary/90 dark:focus:ring-dark-secondary;
   }
 
-  /* Komponen Modal */
+  /* Komponen Card */
+  .card {
+    @apply bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300;
+    @apply dark:bg-stone-800; /* Sedikit lebih terang dari bg utama */
+  }
+
+  /* Komponen Badge */
+  .badge {
+    @apply inline-block px-3 py-1 text-xs font-semibold rounded-full;
+  }
+  .badge-secondary {
+    @apply bg-secondary text-neutral;
+  }
+  
+  /* Komponen Modal (Backdrop & Box) */
   .modal-backdrop {
-    /* Sintaks opacity v3: bg-black/50 */
-    @apply fixed inset-0 z-40 bg-black/50 backdrop-blur-sm;
+    @apply fixed inset-0 z-40 bg-black/70; /* Sintaks opacity v3 */
   }
   .modal-box {
-    @apply fixed left-1/2 top-1/2 z-50 w-11/12 max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-base-100 p-6 shadow-xl dark:bg-secondary-dark;
-  }
-
-  /* Komponen Kustom untuk Form (meng-override @tailwindcss/forms) */
-  .form-label {
-    @apply mb-2 block text-sm font-medium text-base-content/90 dark:text-base-content-dark/90;
-  }
-
-  /* Mengoverride semua elemen form agar konsisten */
-  .form-input,
-  .form-textarea,
-  .form-select,
-  .form-multiselect {
-    @apply block w-full rounded-lg border-neutral/50 bg-white shadow-sm transition duration-300 ease-in-out
-           focus:border-primary focus:ring-primary focus:ring-opacity-50
-           dark:border-neutral-dark/50 dark:bg-secondary-dark dark:text-base-content-dark dark:placeholder-neutral-dark
-           dark:focus:border-primary-dark dark:focus:ring-primary-dark;
+    @apply fixed left-1/2 top-1/2 z-50 w-11/12 max-w-lg -translate-x-1/2 -translate-y-1/2;
+    @apply bg-white rounded-lg shadow-2xl p-6;
+    @apply dark:bg-dark-base-100;
   }
   
+  /* Komponen Alert */
+  .alert {
+    @apply p-4 rounded-lg border;
+  }
+  .alert-warning {
+    /* Menggunakan warna 'warning' dan 'warning-dark' dari config */
+    @apply bg-warning/10 border-warning/20 text-warning-dark;
+    @apply dark:bg-warning-dark/10 dark:border-warning-dark/20 dark:text-warning;
+  }
+  
+  /* Kustomisasi Elemen Form dari Plugin @tailwindcss/forms */
+  /* Ini menimpa default plugin agar sesuai warna tema kita */
+  .form-input,
+  .form-textarea,
+  .form-select {
+    @apply w-full rounded-lg border-neutral/30 shadow-sm;
+    @apply focus:ring-primary focus:border-primary;
+    @apply transition duration-200;
+    /* Mode Gelap */
+    @apply dark:bg-stone-800 dark:border-neutral/50 dark:placeholder-neutral;
+    @apply dark:focus:ring-dark-primary dark:focus:border-dark-primary;
+  }
+
   .form-checkbox,
   .form-radio {
-    @apply rounded border-neutral/50 text-primary shadow-sm transition duration-300 ease-in-out
-           focus:ring-primary focus:ring-opacity-50
-           dark:border-neutral-dark/50 dark:text-primary-dark dark:bg-secondary-dark
-           dark:focus:ring-primary-dark dark:focus:ring-offset-secondary-dark;
+    @apply rounded text-primary shadow-sm;
+    @apply focus:ring-primary focus:ring-offset-0;
+    /* Mode Gelap */
+    @apply dark:bg-stone-800 dark:border-neutral/50 dark:text-dark-primary;
+    @apply dark:focus:ring-dark-primary;
   }
-
-  /* Komponen Accordion */
-  .accordion-item {
-    @apply border-b border-neutral/50 dark:border-neutral-dark/50;
-  }
-  .accordion-trigger {
-    @apply flex w-full items-center justify-between py-4 text-left font-semibold text-accent transition-colors duration-300 hover:text-primary dark:text-accent-dark dark:hover:text-primary-dark;
-  }
-  .accordion-content {
-    @apply overflow-hidden pb-4 text-base-content/80 transition-all duration-300 dark:text-base-content-dark/80;
+  
+  .form-label {
+    @apply block mb-1.5 text-sm font-medium text-base-content dark:text-dark-base-content;
   }
 }
-
-/* Layer 3: Utilities */
-@tailwind utilities;

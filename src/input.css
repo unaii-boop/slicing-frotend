@@ -3,7 +3,131 @@
 */
 
 /* Layer 1: Base styles dan import font */
-@tailwind base;
+@import 'tailwindcss';
+
+@config '../tailwind.config.js';
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@utility btn {
+  /* Komponen Tombol (Button) */
+  @apply inline-block rounded-lg px-6 py-3 text-sm font-semibold shadow-xs transition duration-300 ease-in-out focus:outline-hidden focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-base-100-dark;
+}
+
+@utility btn-primary {
+  /* Menggunakan sintaks opacity v3: bg-primary/90 */
+  @apply bg-primary text-white hover:bg-primary/90 focus:ring-primary dark:bg-primary-dark dark:text-white dark:hover:bg-primary-dark/90 dark:focus:ring-primary-dark;
+}
+
+@utility btn-outline {
+  @apply border border-primary text-primary hover:bg-primary hover:text-white focus:ring-primary dark:border-primary-dark dark:text-primary-dark dark:hover:bg-primary-dark dark:hover:text-white;
+}
+
+@utility btn-ghost {
+  @apply text-base-content hover:bg-neutral/50 focus:ring-primary dark:text-base-content-dark dark:hover:bg-neutral-dark/50;
+}
+
+@utility card {
+  /* Komponen Kartu (Card) */
+  @apply overflow-hidden rounded-xl bg-white shadow-lg transition-all duration-300 dark:bg-secondary-dark;
+}
+
+@utility card-body {
+  @apply p-5;
+}
+
+@utility card-title {
+  @apply mb-2 text-xl font-bold font-serif text-accent dark:text-accent-dark;
+}
+
+@utility modal-backdrop {
+  /* Komponen Modal */
+  /* Sintaks opacity v3: bg-black/50 */
+  @apply fixed inset-0 z-40 bg-black/50 backdrop-blur-xs;
+}
+
+@utility modal-box {
+  @apply fixed left-1/2 top-1/2 z-50 w-11/12 max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-base-100 p-6 shadow-xl dark:bg-secondary-dark;
+}
+
+@utility form-label {
+  /* Komponen Kustom untuk Form (meng-override @tailwindcss/forms) */
+  @apply mb-2 block text-sm font-medium text-base-content/90 dark:text-base-content-dark/90;
+}
+
+@utility form-input {
+  /* Mengoverride semua elemen form agar konsisten */
+  @apply block w-full rounded-lg border-neutral/50 bg-white shadow-xs transition duration-300 ease-in-out
+           focus:border-primary focus:ring-primary focus:ring-opacity-50
+           dark:border-neutral-dark/50 dark:bg-secondary-dark dark:text-base-content-dark dark:placeholder-neutral-dark
+           dark:focus:border-primary-dark dark:focus:ring-primary-dark;
+}
+
+@utility form-textarea {
+  @apply block w-full rounded-lg border-neutral/50 bg-white shadow-xs transition duration-300 ease-in-out
+           focus:border-primary focus:ring-primary focus:ring-opacity-50
+           dark:border-neutral-dark/50 dark:bg-secondary-dark dark:text-base-content-dark dark:placeholder-neutral-dark
+           dark:focus:border-primary-dark dark:focus:ring-primary-dark;
+}
+
+@utility form-select {
+  @apply block w-full rounded-lg border-neutral/50 bg-white shadow-xs transition duration-300 ease-in-out
+           focus:border-primary focus:ring-primary focus:ring-opacity-50
+           dark:border-neutral-dark/50 dark:bg-secondary-dark dark:text-base-content-dark dark:placeholder-neutral-dark
+           dark:focus:border-primary-dark dark:focus:ring-primary-dark;
+}
+
+@utility form-multiselect {
+  @apply block w-full rounded-lg border-neutral/50 bg-white shadow-xs transition duration-300 ease-in-out
+           focus:border-primary focus:ring-primary focus:ring-opacity-50
+           dark:border-neutral-dark/50 dark:bg-secondary-dark dark:text-base-content-dark dark:placeholder-neutral-dark
+           dark:focus:border-primary-dark dark:focus:ring-primary-dark;
+}
+
+@utility form-checkbox {
+  @apply rounded-sm border-neutral/50 text-primary shadow-xs transition duration-300 ease-in-out
+           focus:ring-primary focus:ring-opacity-50
+           dark:border-neutral-dark/50 dark:text-primary-dark dark:bg-secondary-dark
+           dark:focus:ring-primary-dark dark:focus:ring-offset-secondary-dark;
+}
+
+@utility form-radio {
+  @apply rounded-sm border-neutral/50 text-primary shadow-xs transition duration-300 ease-in-out
+           focus:ring-primary focus:ring-opacity-50
+           dark:border-neutral-dark/50 dark:text-primary-dark dark:bg-secondary-dark
+           dark:focus:ring-primary-dark dark:focus:ring-offset-secondary-dark;
+}
+
+@utility accordion-item {
+  /* Komponen Accordion */
+  @apply border-b border-neutral/50 dark:border-neutral-dark/50;
+}
+
+@utility accordion-trigger {
+  @apply flex w-full items-center justify-between py-4 text-left font-semibold text-accent transition-colors duration-300 hover:text-primary dark:text-accent-dark dark:hover:text-primary-dark;
+}
+
+@utility accordion-content {
+  @apply overflow-hidden pb-4 text-base-content/80 transition-all duration-300 dark:text-base-content-dark/80;
+}
+
+/* Layer 3: Utilities */
 
 @layer base {
   html {
@@ -24,79 +148,3 @@
 }
 
 /* Layer 2: Komponen kustom */
-@tailwind components;
-
-@layer components {
-  /* Komponen Tombol (Button) */
-  .btn {
-    @apply inline-block rounded-lg px-6 py-3 text-sm font-semibold shadow-sm transition duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-base-100-dark;
-  }
-  .btn-primary {
-    /* Menggunakan sintaks opacity v3: bg-primary/90 */
-    @apply bg-primary text-white hover:bg-primary/90 focus:ring-primary dark:bg-primary-dark dark:text-white dark:hover:bg-primary-dark/90 dark:focus:ring-primary-dark;
-  }
-  .btn-outline {
-    @apply border border-primary text-primary hover:bg-primary hover:text-white focus:ring-primary dark:border-primary-dark dark:text-primary-dark dark:hover:bg-primary-dark dark:hover:text-white;
-  }
-  .btn-ghost {
-    @apply text-base-content hover:bg-neutral/50 focus:ring-primary dark:text-base-content-dark dark:hover:bg-neutral-dark/50;
-  }
-  
-  /* Komponen Kartu (Card) */
-  .card {
-    @apply overflow-hidden rounded-xl bg-white shadow-lg transition-all duration-300 dark:bg-secondary-dark;
-  }
-  .card-body {
-    @apply p-5;
-  }
-  .card-title {
-    @apply mb-2 text-xl font-bold font-serif text-accent dark:text-accent-dark;
-  }
-
-  /* Komponen Modal */
-  .modal-backdrop {
-    /* Sintaks opacity v3: bg-black/50 */
-    @apply fixed inset-0 z-40 bg-black/50 backdrop-blur-sm;
-  }
-  .modal-box {
-    @apply fixed left-1/2 top-1/2 z-50 w-11/12 max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-base-100 p-6 shadow-xl dark:bg-secondary-dark;
-  }
-
-  /* Komponen Kustom untuk Form (meng-override @tailwindcss/forms) */
-  .form-label {
-    @apply mb-2 block text-sm font-medium text-base-content/90 dark:text-base-content-dark/90;
-  }
-
-  /* Mengoverride semua elemen form agar konsisten */
-  .form-input,
-  .form-textarea,
-  .form-select,
-  .form-multiselect {
-    @apply block w-full rounded-lg border-neutral/50 bg-white shadow-sm transition duration-300 ease-in-out
-           focus:border-primary focus:ring-primary focus:ring-opacity-50
-           dark:border-neutral-dark/50 dark:bg-secondary-dark dark:text-base-content-dark dark:placeholder-neutral-dark
-           dark:focus:border-primary-dark dark:focus:ring-primary-dark;
-  }
-  
-  .form-checkbox,
-  .form-radio {
-    @apply rounded border-neutral/50 text-primary shadow-sm transition duration-300 ease-in-out
-           focus:ring-primary focus:ring-opacity-50
-           dark:border-neutral-dark/50 dark:text-primary-dark dark:bg-secondary-dark
-           dark:focus:ring-primary-dark dark:focus:ring-offset-secondary-dark;
-  }
-
-  /* Komponen Accordion */
-  .accordion-item {
-    @apply border-b border-neutral/50 dark:border-neutral-dark/50;
-  }
-  .accordion-trigger {
-    @apply flex w-full items-center justify-between py-4 text-left font-semibold text-accent transition-colors duration-300 hover:text-primary dark:text-accent-dark dark:hover:text-primary-dark;
-  }
-  .accordion-content {
-    @apply overflow-hidden pb-4 text-base-content/80 transition-all duration-300 dark:text-base-content-dark/80;
-  }
-}
-
-/* Layer 3: Utilities */
-@tailwind utilities;

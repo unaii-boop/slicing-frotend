@@ -1,10 +1,131 @@
 /* Import Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap')
+layer(base);
 
 /* 1. Tailwind Base Layers */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@config '../tailwind.config.js';
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+/* 3. Kustomisasi @layer components */
+@utility btn {
+  /* Komponen Tombol */
+  @apply inline-flex items-center justify-center px-5 py-3 rounded-lg font-semibold tracking-wide shadow-md;
+  @apply transition-all duration-300 ease-in-out;
+  @apply focus:outline-hidden focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-dark-base-100;
+}
+@utility btn-primary {
+  @apply bg-primary text-white;
+  @apply hover:bg-primary/90; /* Sintaks opacity v3 */
+  @apply focus:ring-primary;
+  /* Mode Gelap */
+  @apply dark:bg-dark-primary dark:text-dark-base-content dark:hover:bg-dark-primary/90 dark:focus:ring-dark-primary;
+}
+@utility btn-outline {
+  @apply bg-transparent border-2 border-primary text-primary;
+  @apply hover:bg-primary/10;
+  @apply focus:ring-primary;
+  /* Mode Gelap */
+  @apply dark:border-dark-primary dark:text-dark-primary dark:hover:bg-dark-primary/10;
+}
+@utility btn-secondary {
+  @apply bg-secondary text-neutral;
+  @apply hover:bg-secondary/90;
+  @apply focus:ring-secondary;
+  /* Mode Gelap */
+  @apply dark:bg-dark-secondary dark:text-neutral dark:hover:bg-dark-secondary/90 dark:focus:ring-dark-secondary;
+}
+@utility card {
+  /* Komponen Card */
+  @apply bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300;
+  @apply dark:bg-stone-800; /* Sedikit lebih terang dari bg utama */
+}
+@utility badge {
+  /* Komponen Badge */
+  @apply inline-block px-3 py-1 text-xs font-semibold rounded-full;
+}
+@utility badge-secondary {
+  @apply bg-secondary text-neutral;
+}
+@utility modal-backdrop {
+  /* Komponen Modal (Backdrop & Box) */
+  @apply fixed inset-0 z-40 bg-black/70; /* Sintaks opacity v3 */
+}
+@utility modal-box {
+  @apply fixed left-1/2 top-1/2 z-50 w-11/12 max-w-lg -translate-x-1/2 -translate-y-1/2;
+  @apply bg-white rounded-lg shadow-2xl p-6;
+  @apply dark:bg-dark-base-100;
+}
+@utility alert {
+  /* Komponen Alert */
+  @apply p-4 rounded-lg border;
+}
+@utility alert-warning {
+  /* Menggunakan warna 'warning' dan 'warning-dark' dari config */
+  @apply bg-warning/10 border-warning/20 text-warning-dark;
+  @apply dark:bg-warning-dark/10 dark:border-warning-dark/20 dark:text-warning;
+}
+@utility form-input {
+  /* Kustomisasi Elemen Form dari Plugin @tailwindcss/forms */
+  /* Ini menimpa default plugin agar sesuai warna tema kita */
+  @apply w-full rounded-lg border-neutral/30 shadow-xs;
+  @apply focus:ring-primary focus:border-primary;
+  @apply transition duration-200;
+  /* Mode Gelap */
+  @apply dark:bg-stone-800 dark:border-neutral/50 dark:placeholder-neutral;
+  @apply dark:focus:ring-dark-primary dark:focus:border-dark-primary;
+}
+@utility form-textarea {
+  @apply w-full rounded-lg border-neutral/30 shadow-xs;
+  @apply focus:ring-primary focus:border-primary;
+  @apply transition duration-200;
+  /* Mode Gelap */
+  @apply dark:bg-stone-800 dark:border-neutral/50 dark:placeholder-neutral;
+  @apply dark:focus:ring-dark-primary dark:focus:border-dark-primary;
+}
+@utility form-select {
+  @apply w-full rounded-lg border-neutral/30 shadow-xs;
+  @apply focus:ring-primary focus:border-primary;
+  @apply transition duration-200;
+  /* Mode Gelap */
+  @apply dark:bg-stone-800 dark:border-neutral/50 dark:placeholder-neutral;
+  @apply dark:focus:ring-dark-primary dark:focus:border-dark-primary;
+}
+@utility form-checkbox {
+  @apply rounded-sm text-primary shadow-xs;
+  @apply focus:ring-primary focus:ring-offset-0;
+  /* Mode Gelap */
+  @apply dark:bg-stone-800 dark:border-neutral/50 dark:text-dark-primary;
+  @apply dark:focus:ring-dark-primary;
+}
+@utility form-radio {
+  @apply rounded-sm text-primary shadow-xs;
+  @apply focus:ring-primary focus:ring-offset-0;
+  /* Mode Gelap */
+  @apply dark:bg-stone-800 dark:border-neutral/50 dark:text-dark-primary;
+  @apply dark:focus:ring-dark-primary;
+}
+@utility form-label {
+  @apply block mb-1.5 text-sm font-medium text-base-content dark:text-dark-base-content;
+}
 
 /* 2. Kustomisasi @layer base */
 @layer base {
@@ -26,95 +147,4 @@
   h1 { @apply text-4xl md:text-5xl lg:text-6xl; }
   h2 { @apply text-3xl md:text-4xl; }
   h3 { @apply text-2xl; }
-}
-
-/* 3. Kustomisasi @layer components */
-@layer components {
-  /* Komponen Tombol */
-  .btn {
-    @apply inline-flex items-center justify-center px-5 py-3 rounded-lg font-semibold tracking-wide shadow-md;
-    @apply transition-all duration-300 ease-in-out;
-    @apply focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-dark-base-100;
-  }
-  .btn-primary {
-    @apply bg-primary text-white;
-    @apply hover:bg-primary/90; /* Sintaks opacity v3 */
-    @apply focus:ring-primary;
-    /* Mode Gelap */
-    @apply dark:bg-dark-primary dark:text-dark-base-content dark:hover:bg-dark-primary/90 dark:focus:ring-dark-primary;
-  }
-  .btn-outline {
-    @apply bg-transparent border-2 border-primary text-primary;
-    @apply hover:bg-primary/10;
-    @apply focus:ring-primary;
-    /* Mode Gelap */
-    @apply dark:border-dark-primary dark:text-dark-primary dark:hover:bg-dark-primary/10;
-  }
-  .btn-secondary {
-    @apply bg-secondary text-neutral;
-    @apply hover:bg-secondary/90;
-    @apply focus:ring-secondary;
-    /* Mode Gelap */
-    @apply dark:bg-dark-secondary dark:text-neutral dark:hover:bg-dark-secondary/90 dark:focus:ring-dark-secondary;
-  }
-
-  /* Komponen Card */
-  .card {
-    @apply bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300;
-    @apply dark:bg-stone-800; /* Sedikit lebih terang dari bg utama */
-  }
-
-  /* Komponen Badge */
-  .badge {
-    @apply inline-block px-3 py-1 text-xs font-semibold rounded-full;
-  }
-  .badge-secondary {
-    @apply bg-secondary text-neutral;
-  }
-  
-  /* Komponen Modal (Backdrop & Box) */
-  .modal-backdrop {
-    @apply fixed inset-0 z-40 bg-black/70; /* Sintaks opacity v3 */
-  }
-  .modal-box {
-    @apply fixed left-1/2 top-1/2 z-50 w-11/12 max-w-lg -translate-x-1/2 -translate-y-1/2;
-    @apply bg-white rounded-lg shadow-2xl p-6;
-    @apply dark:bg-dark-base-100;
-  }
-  
-  /* Komponen Alert */
-  .alert {
-    @apply p-4 rounded-lg border;
-  }
-  .alert-warning {
-    /* Menggunakan warna 'warning' dan 'warning-dark' dari config */
-    @apply bg-warning/10 border-warning/20 text-warning-dark;
-    @apply dark:bg-warning-dark/10 dark:border-warning-dark/20 dark:text-warning;
-  }
-  
-  /* Kustomisasi Elemen Form dari Plugin @tailwindcss/forms */
-  /* Ini menimpa default plugin agar sesuai warna tema kita */
-  .form-input,
-  .form-textarea,
-  .form-select {
-    @apply w-full rounded-lg border-neutral/30 shadow-sm;
-    @apply focus:ring-primary focus:border-primary;
-    @apply transition duration-200;
-    /* Mode Gelap */
-    @apply dark:bg-stone-800 dark:border-neutral/50 dark:placeholder-neutral;
-    @apply dark:focus:ring-dark-primary dark:focus:border-dark-primary;
-  }
-
-  .form-checkbox,
-  .form-radio {
-    @apply rounded text-primary shadow-sm;
-    @apply focus:ring-primary focus:ring-offset-0;
-    /* Mode Gelap */
-    @apply dark:bg-stone-800 dark:border-neutral/50 dark:text-dark-primary;
-    @apply dark:focus:ring-dark-primary;
-  }
-  
-  .form-label {
-    @apply block mb-1.5 text-sm font-medium text-base-content dark:text-dark-base-content;
-  }
 }
